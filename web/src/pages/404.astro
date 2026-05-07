@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="404 — Página no encontrada | HABA Insumos"
+  description="La página que buscas no existe. Vuelve al inicio de HABA Insumos."
+  robots="noindex, nofollow"
+>
+  <section class="not-found">
+    <div class="nf-deco" aria-hidden="true">
+      <div class="nfd-circle nfd-1"></div>
+      <div class="nfd-circle nfd-2"></div>
+      <div class="nfd-dots"></div>
+    </div>
+    <div class="nf-content">
+      <p class="nf-number" aria-hidden="true">404</p>
+      <h1 class="nf-title">Página no encontrada</h1>
+      <p class="nf-desc">
+        Lo sentimos, la página que buscas no existe o fue movida a otra dirección.
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn-home">← Volver al inicio</a>
+        <a href="/catalogo" class="btn-catalog">Ver catálogo</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    position: relative;
+    min-height: calc(100vh - 72px);
+    background: linear-gradient(135deg, #E8956D 0%, #F0B499 45%, #F5DDD0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .nf-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .nfd-circle {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .nfd-1 {
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.1);
+    top: -200px;
+    right: -100px;
+  }
+
+  .nfd-2 {
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.07);
+    bottom: -80px;
+    left: -80px;
+  }
+
+  .nfd-dots {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: 60px;
+    left: 80px;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    opacity: 0.5;
+  }
+
+  .nf-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 540px;
+  }
+
+  .nf-number {
+    font-family: var(--font-heading);
+    font-size: clamp(7rem, 22vw, 12rem);
+    font-weight: 700;
+    color: rgba(255,255,255,0.25);
+    line-height: 0.9;
+    margin-bottom: 16px;
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .nf-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  }
+
+  .nf-desc {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+
+  .nf-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--salmon);
+    background: var(--white);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    transition: var(--transition);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+
+  .btn-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  .btn-catalog {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    transition: var(--transition);
+  }
+
+  .btn-catalog:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: var(--white);
+    transform: translateY(-2px);
+  }
+</style>

@@ -1,0 +1,514 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contacto — HABA Insumos | Bisutería Ciudad Quesada, Costa Rica"
+  description="Contáctanos para consultas de bisutería, insumos y cursos artesanales. Visítanos en Ciudad Quesada diagonal a Walmart, escríbenos al WhatsApp +506 8593 6868. Lunes a Sábado."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": "https://habainsumos.com/contacto/#page",
+      "name": "Contacto — HABA Insumos Bisutería",
+      "url": "https://habainsumos.com/contacto/",
+      "inLanguage": "es-CR",
+      "isPartOf": { "@id": "https://habainsumos.com/#website" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://habainsumos.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://habainsumos.com/contacto/" }
+        ]
+      },
+      "mainEntity": {
+        "@id": "https://habainsumos.com/#business"
+      }
+    })} />
+  </Fragment>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Contacto</span>
+      </nav>
+      <h1 class="page-title">Contáctanos en Ciudad Quesada</h1>
+      <p class="page-subtitle">
+        Escríbenos por WhatsApp, visítanos en nuestra tienda o envíanos un mensaje. Atendemos de lunes a sábado.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT MAIN -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- FORM -->
+        <div class="form-col">
+          <h2 class="form-title">Envíanos un mensaje</h2>
+          <p class="form-note">También puedes escribirnos directamente por
+            <a href="https://wa.me/50685936868?text=Hola%20HABA%20Insumos%2C%20me%20interesa..." target="_blank" rel="noopener noreferrer" class="wa-inline">WhatsApp</a>
+            para una respuesta más rápida.
+          </p>
+          <form class="contact-form" method="post" action="#" novalidate>
+            <div class="field-group">
+              <div class="field">
+                <label for="nombre">Nombre completo <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Tu nombre"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+              <div class="field">
+                <label for="telefono">Teléfono <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  placeholder="+506 8xxx xxxx"
+                  required
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="correo">Correo electrónico</label>
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="tu@correo.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="field">
+              <label for="asunto">Asunto</label>
+              <select id="asunto" name="asunto">
+                <option value="" disabled selected>Selecciona un tema</option>
+                <option value="producto">Consulta de producto</option>
+                <option value="cursos">Información de cursos</option>
+                <option value="pedido">Pedido</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mensaje">Mensaje <span class="required" aria-hidden="true">*</span></label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="5"
+                placeholder="¿En qué podemos ayudarte?"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="submit-btn">
+              Enviar mensaje
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- INFO -->
+        <div class="info-col">
+          <!-- Map placeholder -->
+          <div class="map-placeholder" role="img" aria-label="Mapa de ubicación en Ciudad Quesada">
+            <div class="map-content">
+              <span class="map-pin" aria-hidden="true">📍</span>
+              <h3>Mapa de Ciudad Quesada</h3>
+              <p>Ciudad Quesada, diagonal a Walmart<br />San Carlos, Alajuela, Costa Rica</p>
+              <a
+                href="https://maps.google.com/?q=Ciudad+Quesada+Walmart+San+Carlos+Alajuela+Costa+Rica"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-link"
+              >
+                Ver en Google Maps →
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact cards -->
+          <div class="info-cards">
+            <a href="https://maps.google.com/?q=Ciudad+Quesada+Walmart+San+Carlos" target="_blank" rel="noopener noreferrer" class="info-card">
+              <div class="info-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">Dirección</span>
+                <p>Ciudad Quesada, diagonal a Walmart<br />San Carlos, Alajuela, Costa Rica</p>
+              </div>
+            </a>
+
+            <a href="https://wa.me/50685936868" target="_blank" rel="noopener noreferrer" class="info-card">
+              <div class="info-icon wa-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">WhatsApp</span>
+                <p>+506 8593 6868</p>
+              </div>
+            </a>
+
+            <div class="info-card no-link">
+              <div class="info-icon clock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                  <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">Horario</span>
+                <p>Lunes a Sábado<br />9:00 am – 6:00 pm</p>
+              </div>
+            </div>
+
+            <a href="https://instagram.com/haba_cr" target="_blank" rel="noopener noreferrer" class="info-card ig-card">
+              <div class="info-icon ig-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">Instagram</span>
+                <p>@haba_cr</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* HERO */
+  .page-hero {
+    background: linear-gradient(135deg, var(--black) 0%, #2D2D2D 100%);
+    padding: 64px 0 56px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+
+  .breadcrumb a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.5);
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover { color: var(--salmon); }
+  .breadcrumb span[aria-current] { color: var(--salmon); }
+
+  .page-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .page-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 500px;
+    line-height: 1.65;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 72px 0 80px;
+    background: var(--nude-light);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* FORM */
+  .form-col {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .form-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+
+  .form-note {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .wa-inline {
+    color: #25D366;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .wa-inline:hover {
+    text-decoration: underline;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .field-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .required {
+    color: var(--salmon);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--black);
+    background: var(--nude-light);
+    border: 1.5px solid #E8E0DC;
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+  }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236B6B6B'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 36px;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--salmon);
+    box-shadow: 0 0 0 3px rgba(232,149,109,0.15);
+    background: var(--white);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: var(--salmon);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 15px 24px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 4px;
+  }
+
+  .submit-btn:hover {
+    background: var(--salmon-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(232,149,109,0.4);
+  }
+
+  /* INFO COL */
+  .info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .map-placeholder {
+    background: linear-gradient(135deg, var(--nude) 0%, #E8C8B8 100%);
+    border-radius: 16px;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--nude-dark);
+    overflow: hidden;
+  }
+
+  .map-content {
+    text-align: center;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .map-pin {
+    font-size: 3rem;
+  }
+
+  .map-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .map-content p {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .map-link {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--salmon);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .map-link:hover {
+    color: var(--salmon-dark);
+    text-decoration: underline;
+  }
+
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid #F0E8E4;
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .info-card:not(.no-link):hover {
+    border-color: var(--salmon);
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(232,149,109,0.15);
+  }
+
+  .info-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--nude-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--salmon);
+    flex-shrink: 0;
+  }
+
+  .wa-icon { background: #E8F9F0; color: #25D366; }
+  .ig-icon { background: #FEF0F0; color: #E1306C; }
+  .clock-icon { background: var(--nude-light); color: var(--salmon); }
+
+  .info-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--salmon);
+    margin-bottom: 3px;
+  }
+
+  .info-card p {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--black);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .form-col {
+      padding: 28px 20px;
+    }
+
+    .field-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

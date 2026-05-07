@@ -1,0 +1,631 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CourseCard from '../components/CourseCard.astro';
+
+const courses = [
+  {
+    title: "Curso Básico de Bisutería",
+    description: "Aprende a crear pendientes, pulseras y collares con cadenas y dijes. El punto de partida perfecto para quien desea iniciarse en el mundo de la bisutería artesanal.",
+    includes: [
+      "Materiales del primer módulo",
+      "Guía impresa con instrucciones",
+      "Kit básico de herramientas",
+      "Acceso a grupo de WhatsApp de apoyo",
+    ],
+    duration: "8 horas (2 sesiones de 4h)",
+    level: "Principiante",
+    levelColor: "salmon",
+  },
+  {
+    title: "Macramé y Tejido",
+    description: "Domina el arte del macramé para crear pulseras y collares únicos con técnicas de nudo y tejido que te permitirán diseñar piezas con identidad propia.",
+    includes: [
+      "Cordones y materiales del curso",
+      "Diseños exclusivos de HABA",
+      "Patrones digitales para practicar en casa",
+      "Asesoría personalizada durante el taller",
+    ],
+    duration: "6 horas (2 sesiones de 3h)",
+    level: "Principiante–Intermedio",
+    levelColor: "gold",
+  },
+  {
+    title: "Joyería con Resina",
+    description: "Crea piezas únicas con resina epoxi, pigmentos y moldes. Aprenderás a mezclar colores, incrustar elementos decorativos y lograr acabados profesionales.",
+    includes: [
+      "Kit de resina epoxi para el curso",
+      "Moldes variados en silicona",
+      "Set de pigmentos y purpurinas",
+      "Guantes y equipo de seguridad",
+    ],
+    duration: "8 horas (2 sesiones de 4h)",
+    level: "Intermedio",
+    levelColor: "teal",
+  },
+  {
+    title: "Bisutería Avanzada",
+    description: "Técnicas profesionales de acabado, diseño y combinación de materiales. Para quienes quieren llevar su bisutería al siguiente nivel y crear una línea propia.",
+    includes: [
+      "Acceso a catálogo premium de HABA",
+      "Certificado de participación",
+      "Guía de fotografía para redes sociales",
+      "Mentorías individuales post-curso",
+    ],
+    duration: "12 horas (3 sesiones de 4h)",
+    level: "Avanzado",
+    levelColor: "purple",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Necesito experiencia previa para inscribirme?",
+    a: "No para los cursos de nivel Principiante. Para cursos Intermedios o Avanzados recomendamos haber completado el nivel anterior o tener conocimientos básicos de bisutería.",
+  },
+  {
+    q: "¿Dónde se realizan los cursos?",
+    a: "Todos nuestros cursos se imparten en nuestra tienda en Ciudad Quesada, diagonal a Walmart, San Carlos. Ocasionalmente también ofrecemos talleres en otros puntos de Alajuela.",
+  },
+  {
+    q: "¿Cuántos estudiantes hay por grupo?",
+    a: "Trabajamos con grupos de máximo 8 personas para garantizar atención personalizada y que cada estudiante pueda aprender a su ritmo.",
+  },
+  {
+    q: "¿Cómo reservo mi lugar?",
+    a: "Escríbenos por WhatsApp indicando el curso de tu interés y te compartiremos las fechas disponibles, costo y forma de pago para confirmar tu inscripción.",
+  },
+  {
+    q: "¿Puedo pagar en partes?",
+    a: "Sí, aceptamos pagos en SINPE Móvil, efectivo y transferencia bancaria. Consulta las opciones de pago en cuotas directamente con nosotras.",
+  },
+];
+---
+
+<Layout
+  title="Cursos de Bisutería en Ciudad Quesada, Costa Rica — HABA Insumos"
+  description="Aprende bisutería artesanal con nuestros cursos en Ciudad Quesada: Básico, Macramé, Joyería con Resina y Avanzado. Materiales incluidos, grupos pequeños, certificado. Costa Rica."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": "https://habainsumos.com/cursos/#page",
+      "name": "Cursos de Bisutería en Ciudad Quesada — HABA Insumos",
+      "url": "https://habainsumos.com/cursos/",
+      "inLanguage": "es-CR",
+      "isPartOf": { "@id": "https://habainsumos.com/#website" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://habainsumos.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Cursos", "item": "https://habainsumos.com/cursos/" }
+        ]
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem", "position": 1,
+            "item": {
+              "@type": "Course",
+              "name": "Curso Básico de Bisutería",
+              "description": "Aprende a crear pendientes, pulseras y collares con cadenas y dijes. El punto de partida para quien desea iniciarse en el mundo de la bisutería artesanal.",
+              "provider": { "@id": "https://habainsumos.com/#business" },
+              "inLanguage": "es-CR",
+              "timeRequired": "PT8H",
+              "courseMode": "blended",
+              "educationalLevel": "Principiante",
+              "teaches": "Bisutería básica: pendientes, pulseras y collares con cadenas y dijes",
+              "locationCreated": { "@type": "Place", "name": "Ciudad Quesada, Costa Rica" }
+            }
+          },
+          {
+            "@type": "ListItem", "position": 2,
+            "item": {
+              "@type": "Course",
+              "name": "Curso de Macramé y Tejido",
+              "description": "Domina el arte del macramé para crear pulseras y collares únicos con técnicas de nudo y tejido.",
+              "provider": { "@id": "https://habainsumos.com/#business" },
+              "inLanguage": "es-CR",
+              "timeRequired": "PT6H",
+              "courseMode": "blended",
+              "educationalLevel": "Principiante a Intermedio",
+              "teaches": "Técnicas de macramé y tejido para bisutería artesanal"
+            }
+          },
+          {
+            "@type": "ListItem", "position": 3,
+            "item": {
+              "@type": "Course",
+              "name": "Curso de Joyería con Resina",
+              "description": "Crea piezas únicas con resina epoxi, pigmentos y moldes. Aprenderás a mezclar colores e incrustar elementos decorativos.",
+              "provider": { "@id": "https://habainsumos.com/#business" },
+              "inLanguage": "es-CR",
+              "timeRequired": "PT8H",
+              "courseMode": "blended",
+              "educationalLevel": "Intermedio",
+              "teaches": "Joyería artesanal con resina epoxi, pigmentos y moldes"
+            }
+          },
+          {
+            "@type": "ListItem", "position": 4,
+            "item": {
+              "@type": "Course",
+              "name": "Curso de Bisutería Avanzada",
+              "description": "Técnicas profesionales de acabado, diseño y combinación de materiales para llevar tu bisutería al siguiente nivel.",
+              "provider": { "@id": "https://habainsumos.com/#business" },
+              "inLanguage": "es-CR",
+              "timeRequired": "PT12H",
+              "courseMode": "blended",
+              "educationalLevel": "Avanzado",
+              "teaches": "Técnicas profesionales de bisutería: diseño, acabados y creación de línea propia"
+            }
+          }
+        ]
+      }
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Necesito experiencia previa para inscribirme en los cursos de bisutería?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No para los cursos de nivel Principiante. Para cursos Intermedios o Avanzados recomendamos haber completado el nivel anterior o tener conocimientos básicos de bisutería."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde se realizan los cursos de bisutería en Costa Rica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todos nuestros cursos se imparten en nuestra tienda en Ciudad Quesada, diagonal a Walmart, San Carlos, Alajuela. Ocasionalmente también ofrecemos talleres en otros puntos de Alajuela."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos estudiantes hay por grupo en los cursos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trabajamos con grupos de máximo 8 personas para garantizar atención personalizada y que cada estudiante pueda aprender a su ritmo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo reservo mi lugar en un curso de bisutería?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Escríbenos por WhatsApp al +506 8593 6868 indicando el curso de tu interés y te compartiremos las fechas disponibles, costo y forma de pago para confirmar tu inscripción."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo pagar el curso en partes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, aceptamos pagos en SINPE Móvil, efectivo y transferencia bancaria. Consulta las opciones de pago en cuotas directamente con nosotras."
+          }
+        }
+      ]
+    })} />
+  </Fragment>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hbg-circle hbg-1"></div>
+      <div class="hbg-circle hbg-2"></div>
+      <div class="hbg-dots"></div>
+    </div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Cursos</span>
+      </nav>
+      <span class="hero-label">Aprende y crea</span>
+      <h1 class="page-title">Cursos de Bisutería en Ciudad Quesada</h1>
+      <p class="page-subtitle">
+        Descubre el arte de la bisutería con nuestros talleres especializados.<br />
+        Grupos pequeños, materiales incluidos y atención personalizada.
+      </p>
+    </div>
+  </section>
+
+  <!-- COURSES GRID -->
+  <section class="courses-section">
+    <div class="container">
+      <span class="section-label">Nuestros talleres</span>
+      <h2 class="section-title">¿Qué quieres aprender?</h2>
+      <p class="section-subtitle">Cada curso está diseñado para que salgas con piezas terminadas y nuevas habilidades.</p>
+      <div class="courses-grid">
+        {courses.map(course => (
+          <CourseCard {...course} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <span class="section-label">Preguntas frecuentes</span>
+      <h2 class="section-title">Resolvemos tus dudas</h2>
+      <p class="section-subtitle">¿Tienes alguna pregunta sobre nuestros cursos? Aquí encontrarás las respuestas más comunes.</p>
+      <div class="faq-list">
+        {faqs.map((faq, i) => (
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>{faq.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUP CTA -->
+  <section class="group-section">
+    <div class="container">
+      <div class="group-card">
+        <div class="group-text">
+          <span class="section-label" style="text-align:left; margin-bottom:8px">Para equipos y grupos</span>
+          <h2>¿Tienes un grupo?</h2>
+          <p>
+            Organizamos talleres corporativos, team building, despedidas de soltera, clases para colegios y grupos privados. ¡Contáctanos y armamos el taller ideal para tu grupo!
+          </p>
+          <ul class="group-features">
+            <li>✓ Mínimo 6 personas</li>
+            <li>✓ Materiales incluidos</li>
+            <li>✓ Podemos ir a tu lugar</li>
+            <li>✓ Precio especial por volumen</li>
+          </ul>
+          <a
+            href="https://wa.me/50685936868?text=Hola%20HABA%20Insumos%2C%20me%20interesa%20un%20taller%20para%20grupo..."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="20" height="20">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Consultar taller grupal
+          </a>
+        </div>
+        <div class="group-visual" aria-hidden="true">
+          <div class="gv-circle gv-1"></div>
+          <div class="gv-circle gv-2"></div>
+          <div class="gv-icon">👯‍♀️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* HERO */
+  .page-hero {
+    position: relative;
+    background: linear-gradient(135deg, #E8956D 0%, #F0B499 50%, #F5DDD0 100%);
+    padding: 72px 0 64px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hbg-circle {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .hbg-1 {
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.08);
+    top: -150px;
+    right: -100px;
+  }
+
+  .hbg-2 {
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.06);
+    bottom: -60px;
+    left: -40px;
+  }
+
+  .hbg-dots {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    top: 40px;
+    right: 200px;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.25) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    opacity: 0.6;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .breadcrumb a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--white);
+  }
+
+  .breadcrumb span[aria-current] {
+    color: rgba(255,255,255,0.95);
+  }
+
+  .hero-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .page-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  }
+
+  .page-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.65;
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* COURSES */
+  .courses-section {
+    padding: 80px 0;
+    background: var(--nude-light);
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  /* FAQ */
+  .faq-section {
+    padding: 80px 0;
+    background: var(--white);
+  }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--nude-light);
+    border: 1.5px solid var(--nude);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .faq-item[open] {
+    border-color: var(--salmon);
+    box-shadow: 0 4px 20px rgba(232,149,109,0.12);
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--black);
+    list-style: none;
+    user-select: none;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-size: 1.4rem;
+    color: var(--salmon);
+    flex-shrink: 0;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.75;
+    padding: 0 24px 20px;
+  }
+
+  /* GROUP */
+  .group-section {
+    padding: 80px 0;
+    background: var(--nude-light);
+  }
+
+  .group-card {
+    background: linear-gradient(135deg, var(--black) 0%, #2D2D2D 100%);
+    border-radius: 20px;
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .group-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .group-text h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .group-text p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    max-width: 500px;
+  }
+
+  .group-features {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-bottom: 32px;
+  }
+
+  .group-features li {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+
+  .wa-btn:hover {
+    background: #1dab55;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+  }
+
+  .group-visual {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+  }
+
+  .gv-circle {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .gv-1 {
+    width: 180px;
+    height: 180px;
+    background: rgba(232,149,109,0.2);
+    top: 0;
+    left: 0;
+  }
+
+  .gv-2 {
+    width: 120px;
+    height: 120px;
+    background: rgba(232,149,109,0.15);
+    top: 30px;
+    left: 30px;
+    border: 2px solid rgba(232,149,109,0.3);
+  }
+
+  .gv-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    z-index: 2;
+  }
+
+  @media (max-width: 900px) {
+    .courses-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .group-card {
+      grid-template-columns: 1fr;
+      padding: 40px 28px;
+    }
+
+    .group-visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .courses-section,
+    .faq-section,
+    .group-section {
+      padding: 56px 0;
+    }
+  }
+</style>

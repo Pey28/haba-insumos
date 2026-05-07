@@ -1,0 +1,900 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CourseCard from '../components/CourseCard.astro';
+
+const waLink = "https://wa.me/50685936868?text=Hola%20HABA%20Insumos%2C%20me%20interesa...";
+
+const categories = [
+  {
+    emoji: "💎",
+    name: "Piedras Naturales",
+    desc: "Obsidiana, cuarzo rosa, ojo de tigre, amatista y mucho más.",
+  },
+  {
+    emoji: "✨",
+    name: "Cristales",
+    desc: "Swarovski, checo, perlas de agua dulce y miyuki.",
+  },
+  {
+    emoji: "🌟",
+    name: "Dijes & Colgantes",
+    desc: "Geométricos, letras, flores, charms y tendencias únicas.",
+  },
+  {
+    emoji: "🔧",
+    name: "Herramientas",
+    desc: "Sets de pinzas, mandriles, alicates y kits de iniciación.",
+  },
+  {
+    emoji: "⛓️",
+    name: "Alambres & Cadenas",
+    desc: "Cobre, acero inoxidable, bañado en oro y aros argolla.",
+  },
+  {
+    emoji: "🧵",
+    name: "Hilos & Cordones",
+    desc: "Nylon, elástico, encerado, macramé y fibras artesanales.",
+  },
+];
+
+const miniCourses = [
+  {
+    title: "Básico de Bisutería",
+    description: "Pendientes, pulseras y collares desde cero.",
+    includes: [],
+    duration: "8 horas",
+    level: "Principiante",
+    levelColor: "salmon",
+    mini: true,
+  },
+  {
+    title: "Macramé y Tejido",
+    description: "Arte del macramé para piezas únicas.",
+    includes: [],
+    duration: "6 horas",
+    level: "Principiante",
+    levelColor: "salmon",
+    mini: true,
+  },
+  {
+    title: "Joyería con Resina",
+    description: "Crea con resina epoxi, pigmentos y moldes.",
+    includes: [],
+    duration: "8 horas",
+    level: "Intermedio",
+    levelColor: "gold",
+    mini: true,
+  },
+  {
+    title: "Bisutería Avanzada",
+    description: "Técnicas profesionales y diseño de autor.",
+    includes: [],
+    duration: "12 horas",
+    level: "Avanzado",
+    levelColor: "purple",
+    mini: true,
+  },
+];
+
+const testimonials = [
+  {
+    quote: "HABA Insumos cambió mi manera de hacer bisutería. Los materiales son de una calidad increíble y las chicas siempre me asesoran muy bien. ¡Ya hice mi primer emprendimiento gracias a ellas!",
+    name: "Mariela Vargas",
+    location: "Ciudad Quesada",
+  },
+  {
+    quote: "Tomé el curso de macramé y quedé enamorada. Aprendí técnicas que nunca imaginé y ahora vendo mis pulseras en ferias. Los cursos valen cada colón.",
+    name: "Sofía Murillo",
+    location: "Aguas Zarcas",
+  },
+  {
+    quote: "El catálogo de piedras naturales es impresionante. Encontré obsidiana y cuarzo rosa de muy buena calidad, y los precios son muy accesibles. Recomiendo 100%.",
+    name: "Andrea Calderón",
+    location: "San Carlos",
+  },
+];
+---
+
+<Layout
+  title="HABA Insumos — Bisutería y Accesorios | Ciudad Quesada, Costa Rica"
+  description="Tienda de insumos para bisutería fina en Ciudad Quesada, Costa Rica. Cristales Swarovski, piedras naturales, dijes, herramientas y cursos artesanales. ¡Envíos a todo Costa Rica!"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://habainsumos.com/#website",
+      "name": "HABA Insumos",
+      "url": "https://habainsumos.com",
+      "inLanguage": "es-CR",
+      "description": "Tienda de insumos para bisutería fina en Ciudad Quesada, Costa Rica. Cristales, piedras naturales, dijes y cursos artesanales.",
+      "publisher": {
+        "@id": "https://habainsumos.com/#business"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://habainsumos.com/catalogo?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    })} />
+  </Fragment>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-decorations" aria-hidden="true">
+      <div class="dec dec-1"></div>
+      <div class="dec dec-2"></div>
+      <div class="dec dec-3"></div>
+      <div class="dec dec-ring"></div>
+      <div class="dec dec-dots"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-label">✦ HABA Insumos · Ciudad Quesada ✦</span>
+      <h1 class="hero-title">Crea joyas que<br /><em>cuentan historias</em></h1>
+      <p class="hero-subtitle">
+        Insumos de bisutería de calidad en Ciudad Quesada, Costa Rica.<br />
+        Cristales, piedras naturales, herramientas y cursos artesanales.
+      </p>
+      <div class="hero-ctas">
+        <a href="/catalogo" class="btn btn-primary">Ver Catálogo</a>
+        <a href={waLink} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS DESTACADAS -->
+  <section class="section categories-section">
+    <div class="container">
+      <span class="section-label">Lo que encontrarás</span>
+      <h2 class="section-title">Categorías destacadas</h2>
+      <p class="section-subtitle">Todo lo que necesitas para crear piezas únicas, en un solo lugar.</p>
+      <div class="categories-grid">
+        {categories.map(cat => (
+          <a href="/catalogo" class="cat-card">
+            <span class="cat-emoji" aria-hidden="true">{cat.emoji}</span>
+            <h3 class="cat-name">{cat.name}</h3>
+            <p class="cat-desc">{cat.desc}</p>
+            <span class="cat-link">Ver productos →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section class="section why-section">
+    <div class="container">
+      <span class="section-label">Nuestro compromiso</span>
+      <h2 class="section-title">¿Por qué elegirnos?</h2>
+      <p class="section-subtitle">Más de una razón para hacer de HABA tu tienda de confianza.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-number">01</div>
+          <div class="why-icon" aria-hidden="true">🏆</div>
+          <h3>Calidad garantizada</h3>
+          <p>Seleccionamos personalmente cada insumo para asegurarnos de que tus creaciones sean perfectas. Sin compromisos en calidad.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-number">02</div>
+          <div class="why-icon" aria-hidden="true">📦</div>
+          <h3>Amplio catálogo</h3>
+          <p>Desde piedras naturales hasta herramientas profesionales. Cientos de productos para todos los niveles y estilos creativos.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-number">03</div>
+          <div class="why-icon" aria-hidden="true">🚚</div>
+          <h3>Envíos a todo Costa Rica</h3>
+          <p>No importa dónde estés, llevamos los insumos hasta tu puerta. Envíos seguros y rápidos a todo el territorio nacional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS PREVIEW -->
+  <section class="section courses-section">
+    <div class="container">
+      <div class="courses-inner">
+        <div class="courses-left">
+          <span class="section-label" style="text-align:left">Aprende con nosotras</span>
+          <h2 class="section-title" style="text-align:left">Cursos artesanales</h2>
+          <p class="courses-desc">
+            En HABA creemos que el arte de la bisutería debe estar al alcance de todos. Nuestros cursos están diseñados para que aprendas desde cero o perfecciones tus técnicas en un ambiente cálido y creativo.
+          </p>
+          <ul class="courses-features">
+            <li>✓ Grupos pequeños y atención personalizada</li>
+            <li>✓ Materiales incluidos en el curso</li>
+            <li>✓ Instructoras con experiencia comprobada</li>
+            <li>✓ Certificado de participación (nivel avanzado)</li>
+          </ul>
+          <a href="/cursos" class="btn-cta">Ver todos los cursos →</a>
+        </div>
+        <div class="courses-right">
+          <div class="mini-courses-grid">
+            {miniCourses.map(course => (
+              <CourseCard {...course} mini={true} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <span class="section-label">Lo que dicen nuestras clientas</span>
+      <h2 class="section-title">Testimonios</h2>
+      <p class="section-subtitle">Mujeres creadoras que ya confían en HABA Insumos.</p>
+      <div class="testimonials-grid">
+        {testimonials.map(t => (
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <blockquote class="quote">"{t.quote}"</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">
+                {t.name.charAt(0)}
+              </div>
+              <div>
+                <p class="author-name">{t.name}</p>
+                <p class="author-location">{t.location}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO RÁPIDO -->
+  <section class="section contact-section">
+    <div class="container">
+      <span class="section-label">Encuéntranos</span>
+      <h2 class="section-title">¿Dónde estamos?</h2>
+      <p class="section-subtitle">Visítanos en Ciudad Quesada o escríbenos por WhatsApp.</p>
+      <div class="contact-grid">
+        <div class="map-placeholder">
+          <div class="map-inner">
+            <span class="map-icon" aria-hidden="true">📍</span>
+            <p class="map-title">Mapa de Ciudad Quesada</p>
+            <p class="map-address">Ciudad Quesada, diagonal a Walmart, San Carlos, Alajuela</p>
+            <a
+              href="https://maps.google.com/?q=Ciudad+Quesada+Walmart+San+Carlos+Alajuela+Costa+Rica"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-btn"
+            >
+              Abrir en Google Maps →
+            </a>
+          </div>
+        </div>
+        <div class="contact-info">
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📍</span>
+            <div>
+              <h4>Dirección</h4>
+              <p>Ciudad Quesada, diagonal a Walmart<br />San Carlos, Alajuela, Costa Rica</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">⏰</span>
+            <div>
+              <h4>Horario</h4>
+              <p>Lunes a Sábado<br />9:00 am – 6:00 pm</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📱</span>
+            <div>
+              <h4>Teléfono / WhatsApp</h4>
+              <p>+506 8593 6868</p>
+            </div>
+          </div>
+          <a href={waLink} target="_blank" rel="noopener noreferrer" class="wa-cta">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="22" height="22">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    background: linear-gradient(135deg, #E8956D 0%, #F0B499 45%, #F5DDD0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .hero-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .dec {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .dec-1 {
+    width: 420px;
+    height: 420px;
+    background: rgba(255,255,255,0.1);
+    top: -120px;
+    right: -80px;
+  }
+
+  .dec-2 {
+    width: 280px;
+    height: 280px;
+    background: rgba(255,255,255,0.08);
+    bottom: -60px;
+    left: -70px;
+  }
+
+  .dec-3 {
+    width: 140px;
+    height: 140px;
+    background: rgba(255,255,255,0.06);
+    top: 25%;
+    left: 7%;
+  }
+
+  .dec-ring {
+    width: 200px;
+    height: 200px;
+    border: 28px solid rgba(255,255,255,0.1);
+    bottom: 8%;
+    right: 8%;
+    border-radius: 50%;
+  }
+
+  .dec-dots {
+    width: 180px;
+    height: 180px;
+    top: 60px;
+    left: 60px;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    border-radius: 0;
+    opacity: 0.5;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.88);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.12);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: rgba(255,255,255,0.9);
+    line-height: 1.65;
+    margin-bottom: 44px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: var(--transition);
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--salmon);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.85);
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 0;
+  }
+
+  /* CATEGORIES */
+  .categories-section {
+    background: var(--nude-light);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1.5px solid #F0E8E4;
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+
+  .cat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--salmon);
+    box-shadow: 0 12px 40px rgba(232,149,109,0.2);
+  }
+
+  .cat-emoji {
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  .cat-name {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--black);
+    margin: 0;
+  }
+
+  .cat-desc {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .cat-link {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--salmon);
+    margin-top: 4px;
+  }
+
+  /* WHY */
+  .why-section {
+    background: var(--white);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 40px 28px;
+    border-radius: var(--radius);
+    background: var(--nude-light);
+    border: 1.5px solid var(--nude);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-number {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--nude);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .why-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+
+  .why-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 12px;
+  }
+
+  .why-card p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* COURSES */
+  .courses-section {
+    background: var(--nude-light);
+  }
+
+  .courses-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .courses-left {
+    position: sticky;
+    top: 100px;
+  }
+
+  .courses-desc {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--gray);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .courses-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .courses-features li {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--salmon);
+    text-decoration: none;
+    padding: 12px 24px;
+    background: var(--white);
+    border: 2px solid var(--salmon);
+    border-radius: 50px;
+    transition: var(--transition);
+  }
+
+  .btn-cta:hover {
+    background: var(--salmon);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .mini-courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: linear-gradient(135deg, #FDF6F2 0%, var(--nude-light) 100%);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid #F0E8E4;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stars {
+    font-size: 1.1rem;
+    color: #F5A623;
+    letter-spacing: 2px;
+  }
+
+  .quote {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.75;
+    font-style: italic;
+    flex: 1;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--salmon), var(--nude-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--black);
+    margin: 0;
+  }
+
+  .author-location {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin: 0;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--white);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .map-placeholder {
+    background: var(--nude-light);
+    border-radius: var(--radius);
+    border: 2px dashed var(--nude-dark);
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .map-inner {
+    text-align: center;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .map-icon {
+    font-size: 3rem;
+  }
+
+  .map-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .map-address {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .map-btn {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--salmon);
+    text-decoration: none;
+    margin-top: 4px;
+    transition: color 0.2s;
+  }
+
+  .map-btn:hover {
+    color: var(--salmon-dark);
+    text-decoration: underline;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--nude-light);
+    border-radius: var(--radius);
+    border: 1px solid var(--nude);
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .info-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .info-card p {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .wa-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25D366;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 16px 24px;
+    border-radius: 50px;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    margin-top: 4px;
+  }
+
+  .wa-cta:hover {
+    background: #1dab55;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .categories-grid,
+    .why-grid,
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .courses-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .courses-left {
+      position: static;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .section {
+      padding: 56px 0;
+    }
+
+    .categories-grid,
+    .why-grid,
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mini-courses-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+    }
+
+    .dec-dots, .dec-3 {
+      display: none;
+    }
+  }
+</style>

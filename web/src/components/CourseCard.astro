@@ -1,0 +1,219 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  includes: string[];
+  duration: string;
+  level: string;
+  levelColor?: string;
+  mini?: boolean;
+}
+
+const {
+  title,
+  description,
+  includes,
+  duration,
+  level,
+  levelColor = "salmon",
+  mini = false,
+} = Astro.props;
+
+const waLink = `https://wa.me/50685936868?text=Hola%20HABA%20Insumos%2C%20me%20interesa%20reservar%20el%20curso%20${encodeURIComponent(title)}`;
+---
+
+<article class={`course-card ${mini ? 'mini' : ''}`}>
+  <div class="card-header">
+    <span class={`level-badge level-${levelColor}`}>{level}</span>
+    <h3 class="card-title">{title}</h3>
+    <p class="card-desc">{description}</p>
+  </div>
+
+  {!mini && (
+    <ul class="includes-list">
+      {includes.map(item => (
+        <li>
+          <span class="check" aria-hidden="true">✓</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <div class="card-meta">
+    <span class="duration">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/>
+      </svg>
+      {duration}
+    </span>
+    <a href={waLink} target="_blank" rel="noopener noreferrer" class="reserve-btn">
+      {mini ? 'Reservar' : 'Reservar mi lugar'}
+    </a>
+  </div>
+</article>
+
+<style>
+  .course-card {
+    background: var(--white);
+    border: 1.5px solid #F0E8E4;
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+
+  .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(232,149,109,0.15);
+    border-color: var(--salmon);
+  }
+
+  .course-card.mini {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .level-badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 50px;
+    align-self: flex-start;
+  }
+
+  .level-salmon {
+    background: var(--nude);
+    color: var(--salmon-dark);
+  }
+
+  .level-gold {
+    background: #FFF3CD;
+    color: #856404;
+  }
+
+  .level-teal {
+    background: #D1ECEC;
+    color: #0C6B6B;
+  }
+
+  .level-purple {
+    background: #EDE8F5;
+    color: #5B3F9A;
+  }
+
+  .card-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--black);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .mini .card-title {
+    font-size: 1rem;
+  }
+
+  .card-desc {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .mini .card-desc {
+    font-size: 0.82rem;
+  }
+
+  .includes-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px solid var(--nude);
+  }
+
+  .includes-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .check {
+    color: var(--salmon);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+
+  .duration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  .duration svg {
+    color: var(--salmon);
+  }
+
+  .reserve-btn {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--salmon);
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 50px;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .reserve-btn:hover {
+    background: var(--salmon-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(232,149,109,0.4);
+  }
+
+  .mini .reserve-btn {
+    font-size: 0.8rem;
+    padding: 7px 14px;
+  }
+</style>

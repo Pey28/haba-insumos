@@ -1,0 +1,771 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+  {
+    emoji: "🏆",
+    title: "Calidad",
+    desc: "Seleccionamos cada producto con criterios estrictos para que tus creaciones reflejen lo mejor.",
+  },
+  {
+    emoji: "🤝",
+    title: "Comunidad",
+    desc: "Creemos en el poder de apoyar a emprendedoras locales y crear redes de mujeres creadoras.",
+  },
+  {
+    emoji: "🎨",
+    title: "Creatividad",
+    desc: "Fomentamos la experimentación, el diseño original y el desarrollo del sello personal.",
+  },
+  {
+    emoji: "💛",
+    title: "Compromiso",
+    desc: "Nos comprometemos con la satisfacción de cada clienta y la calidad de cada experiencia en HABA.",
+  },
+];
+
+const team = [
+  {
+    initials: "HB",
+    name: "Hana Bermúdez",
+    role: "Fundadora & Diseñadora",
+    desc: "Apasionada de la bisutería artesanal desde hace más de 8 años. Especialista en joyería con piedras naturales.",
+  },
+  {
+    initials: "AL",
+    name: "Ana Lourdes Quesada",
+    role: "Instructora de Cursos",
+    desc: "Maestra en macramé y técnicas mixtas. Ha enseñado a más de 200 estudiantes en San Carlos.",
+  },
+  {
+    initials: "VC",
+    name: "Valeria Chaves",
+    role: "Atención al Cliente",
+    desc: "Especialista en asesoría de materiales y gestión de inventario. El corazón de la tienda.",
+  },
+];
+
+const galleryItems = [
+  "Colección Primavera 2025",
+  "Taller de Macramé",
+  "Piedras Naturales",
+  "Cursos Grupales",
+  "Bisutería con Resina",
+  "Nuestra Tienda",
+];
+---
+
+<Layout
+  title="Quiénes Somos | Bisutería en Ciudad Quesada — HABA Insumos Costa Rica"
+  description="Conoce HABA Insumos: tienda de bisutería y cursos artesanales fundada en 2019 en Ciudad Quesada, San Carlos. Apoyamos a mujeres emprendedoras de Costa Rica con materiales de calidad."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "@id": "https://habainsumos.com/nosotros/#page",
+      "name": "Quiénes Somos — HABA Insumos",
+      "url": "https://habainsumos.com/nosotros/",
+      "inLanguage": "es-CR",
+      "isPartOf": { "@id": "https://habainsumos.com/#website" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://habainsumos.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Nosotros", "item": "https://habainsumos.com/nosotros/" }
+        ]
+      },
+      "about": {
+        "@type": "Organization",
+        "name": "HABA Insumos",
+        "foundingDate": "2019",
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "Ciudad Quesada, San Carlos, Alajuela, Costa Rica"
+        },
+        "description": "Tienda especializada en insumos para bisutería artesanal, cristales, piedras naturales y cursos creativos en Ciudad Quesada, Costa Rica.",
+        "mission": "Proveer insumos de bisutería de alta calidad y educación artesanal accesible para empoderar a mujeres emprendedoras y artesanas en toda Costa Rica.",
+        "numberOfEmployees": { "@type": "QuantitativeValue", "value": 3 },
+        "url": "https://habainsumos.com",
+        "telephone": "+50685936868",
+        "sameAs": ["https://www.instagram.com/haba_cr"]
+      }
+    })} />
+  </Fragment>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Nosotros</span>
+      </nav>
+      <h1 class="page-title">HABA Insumos:<br /><em>bisutería con propósito</em></h1>
+      <p class="page-subtitle">
+        Nacimos del amor por el arte, la bisutería y la comunidad de mujeres creadoras de San Carlos.
+      </p>
+    </div>
+    <div class="hero-deco" aria-hidden="true">
+      <div class="deco-circle d1"></div>
+      <div class="deco-circle d2"></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-visual" aria-hidden="true">
+          <div class="sv-box sv-main">
+            <span class="sv-year">2019</span>
+            <span class="sv-text">Año de fundación</span>
+          </div>
+          <div class="sv-box sv-secondary">
+            <span class="sv-num">200+</span>
+            <span class="sv-text">Estudiantes graduadas</span>
+          </div>
+          <div class="sv-box sv-accent">
+            <span class="sv-num">500+</span>
+            <span class="sv-text">Productos en catálogo</span>
+          </div>
+        </div>
+        <div class="story-text">
+          <span class="section-label" style="text-align:left">Nuestra historia</span>
+          <h2>De una pasión a una comunidad</h2>
+          <p>
+            HABA Insumos nació en 2019 con un sueño simple pero poderoso: hacer que los mejores materiales para bisutería artesanal estuvieran disponibles para las mujeres creadoras de San Carlos, Costa Rica.
+          </p>
+          <p>
+            Lo que comenzó como un pequeño emprendimiento familiar en Ciudad Quesada, hoy es la tienda de referencia en la zona para todo lo relacionado con bisutería, cristales, piedras naturales y cursos artesanales.
+          </p>
+          <p>
+            Nuestra filosofía es simple: <strong>creemos en el poder transformador de la creatividad</strong>. Cada mujer que entra a nuestra tienda o toma uno de nuestros cursos lleva consigo la semilla de un emprendimiento propio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION, VISION, VALUES -->
+  <section class="mvv-section">
+    <div class="container">
+      <div class="mvv-grid">
+        <div class="mvv-card mission">
+          <div class="mvv-icon" aria-hidden="true">🎯</div>
+          <h3>Misión</h3>
+          <p>Proveer insumos de bisutería de alta calidad y educación artesanal accesible para empoderar a mujeres emprendedoras y artesanas en toda Costa Rica.</p>
+        </div>
+        <div class="mvv-card vision">
+          <div class="mvv-icon" aria-hidden="true">🌟</div>
+          <h3>Visión</h3>
+          <p>Ser la tienda líder de insumos para bisutería en Costa Rica, reconocida por la calidad de nuestros productos y por el impacto positivo en la comunidad creativa nacional.</p>
+        </div>
+        <div class="mvv-card values-card">
+          <div class="mvv-icon" aria-hidden="true">💎</div>
+          <h3>Valores</h3>
+          <p>Calidad, comunidad, creatividad y compromiso guían cada decisión que tomamos, desde la selección de materiales hasta la atención al cliente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="container">
+      <span class="section-label">Lo que nos define</span>
+      <h2 class="section-title">Nuestros valores</h2>
+      <p class="section-subtitle">Los pilares que guían cada decisión en HABA Insumos.</p>
+      <div class="values-grid">
+        {values.map(v => (
+          <div class="value-card">
+            <div class="value-emoji" aria-hidden="true">{v.emoji}</div>
+            <h3 class="value-title">{v.title}</h3>
+            <p class="value-desc">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="container">
+      <span class="section-label">Las personas detrás de HABA</span>
+      <h2 class="section-title">Nuestro equipo</h2>
+      <p class="section-subtitle">Apasionadas, creadoras y comprometidas con tu experiencia.</p>
+      <div class="team-grid">
+        {team.map(member => (
+          <div class="team-card">
+            <div class="member-avatar" aria-hidden="true">{member.initials}</div>
+            <h3 class="member-name">{member.name}</h3>
+            <span class="member-role">{member.role}</span>
+            <p class="member-desc">{member.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PLACEHOLDER -->
+  <section class="gallery-section">
+    <div class="container">
+      <span class="section-label">Nuestro mundo</span>
+      <h2 class="section-title">Galería</h2>
+      <p class="section-subtitle">Un vistazo a nuestra tienda, talleres y creaciones.</p>
+      <div class="gallery-grid">
+        {galleryItems.map(item => (
+          <div class="gallery-item">
+            <span class="gallery-label">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <h2>¿Lista para crear?</h2>
+        <p>Visítanos en Ciudad Quesada o escríbenos para conocer nuestro catálogo y próximos cursos.</p>
+        <div class="cta-btns">
+          <a href="/catalogo" class="btn-light">Ver catálogo</a>
+          <a
+            href="https://wa.me/50685936868?text=Hola%20HABA%20Insumos%2C%20me%20gustaría%20saber%20más..."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Escríbenos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* HERO */
+  .page-hero {
+    position: relative;
+    background: var(--black);
+    padding: 72px 0 64px;
+    overflow: hidden;
+  }
+
+  .hero-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .d1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,149,109,0.15) 0%, transparent 70%);
+    top: -200px;
+    right: -100px;
+  }
+
+  .d2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(232,149,109,0.08) 0%, transparent 70%);
+    bottom: -100px;
+    left: -50px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .breadcrumb a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.5);
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover { color: var(--salmon); }
+
+  .breadcrumb span[aria-current] { color: var(--salmon); }
+
+  .page-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.15;
+    position: relative;
+    z-index: 2;
+  }
+
+  .page-title em {
+    font-style: italic;
+    color: var(--salmon);
+  }
+
+  .page-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    line-height: 1.65;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* STORY */
+  .story-section {
+    padding: 80px 0;
+    background: var(--white);
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .story-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sv-box {
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sv-main {
+    background: linear-gradient(135deg, var(--salmon) 0%, var(--nude-dark) 100%);
+  }
+
+  .sv-secondary {
+    background: var(--nude-light);
+    border: 2px solid var(--nude);
+  }
+
+  .sv-accent {
+    background: var(--black);
+    align-self: flex-end;
+    width: 70%;
+  }
+
+  .sv-year, .sv-num {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .sv-secondary .sv-num {
+    color: var(--salmon);
+  }
+
+  .sv-text {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+
+  .sv-secondary .sv-text {
+    color: var(--gray);
+  }
+
+  .story-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .story-text h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .story-text p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  .story-text strong {
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  /* MVV */
+  .mvv-section {
+    padding: 80px 0;
+    background: var(--nude-light);
+  }
+
+  .mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .mvv-card {
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mission {
+    background: linear-gradient(135deg, var(--salmon) 0%, var(--nude-dark) 100%);
+    color: var(--white);
+  }
+
+  .vision {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .values-card {
+    background: var(--white);
+    border: 2px solid var(--nude);
+    color: var(--black);
+  }
+
+  .mvv-icon {
+    font-size: 2rem;
+  }
+
+  .mvv-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .mvv-card p {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    opacity: 0.88;
+  }
+
+  .values-card p {
+    color: var(--gray);
+    opacity: 1;
+  }
+
+  /* VALUES */
+  .values-section {
+    padding: 80px 0;
+    background: var(--white);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .value-card {
+    text-align: center;
+    padding: 36px 20px;
+    background: var(--nude-light);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--nude);
+    transition: var(--transition);
+  }
+
+  .value-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--salmon);
+    box-shadow: 0 8px 28px rgba(232,149,109,0.15);
+  }
+
+  .value-emoji {
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .value-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .value-desc {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* TEAM */
+  .team-section {
+    padding: 80px 0;
+    background: var(--nude-light);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .team-card {
+    background: var(--white);
+    border: 1.5px solid #F0E8E4;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .team-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--salmon);
+    box-shadow: 0 12px 36px rgba(232,149,109,0.15);
+  }
+
+  .member-avatar {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--salmon) 0%, var(--nude-dark) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .member-name {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .member-role {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--salmon);
+  }
+
+  .member-desc {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.65;
+    text-align: center;
+  }
+
+  /* GALLERY */
+  .gallery-section {
+    padding: 80px 0;
+    background: var(--white);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-item {
+    background: linear-gradient(135deg, var(--salmon) 0%, var(--nude) 100%);
+    border-radius: var(--radius);
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px 20px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.35) 100%);
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .gallery-label {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 80px 0;
+    background: var(--nude-light);
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, var(--salmon) 0%, var(--nude-dark) 100%);
+    border-radius: 20px;
+    padding: 64px 48px;
+    text-align: center;
+  }
+
+  .cta-card h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .cta-card p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 32px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--salmon);
+    background: var(--white);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+
+  .btn-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    background: #25D366;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+
+  .btn-wa:hover {
+    background: #1dab55;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .story-visual {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .sv-accent {
+      width: 100%;
+      align-self: auto;
+    }
+
+    .mvv-grid, .team-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-card {
+      padding: 40px 20px;
+    }
+  }
+</style>

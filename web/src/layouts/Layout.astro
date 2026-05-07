@@ -1,0 +1,263 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  url?: string;
+  type?: string;
+  robots?: string;
+}
+
+const {
+  title,
+  description,
+  image = 'https://habainsumos.com/og-image.jpg',
+  url = Astro.url.href,
+  type = 'website',
+  robots = 'index, follow',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const fontsUrl = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap";
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "Store"],
+  "@id": "https://habainsumos.com/#business",
+  "name": "HABA Insumos",
+  "alternateName": "HABA Insumos Bisutería",
+  "description": "Tienda especializada en insumos para bisutería, cristales, piedras naturales y cursos artesanales en Ciudad Quesada, San Carlos, Costa Rica.",
+  "url": "https://habainsumos.com",
+  "telephone": "+50685936868",
+  "foundingDate": "2019",
+  "currenciesAccepted": "CRC",
+  "paymentAccepted": "Cash, SINPE Móvil",
+  "priceRange": "₡₡",
+  "image": [
+    "https://habainsumos.com/og-image.jpg"
+  ],
+  "logo": "https://habainsumos.com/favicon.svg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Diagonal a Walmart",
+    "addressLocality": "Ciudad Quesada",
+    "addressRegion": "San Carlos, Alajuela",
+    "postalCode": "21001",
+    "addressCountry": "CR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "10.3195",
+    "longitude": "-84.4291"
+  },
+  "hasMap": "https://maps.google.com/?q=Ciudad+Quesada+Walmart+San+Carlos+Alajuela+Costa+Rica",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+50685936868",
+    "contactType": "customer service",
+    "availableLanguage": "Spanish",
+    "contactOption": "TollFree"
+  },
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "latitude": "10.3195",
+      "longitude": "-84.4291"
+    },
+    "geoRadius": "150000"
+  },
+  "sameAs": [
+    "https://www.instagram.com/haba_cr"
+  ],
+  "keywords": "bisutería Costa Rica, insumos bisutería Ciudad Quesada, cursos bisutería, cristales y piedras Costa Rica, bisutería fina Costa Rica"
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Primary SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="author" content="HABA Insumos" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="es" href={canonicalURL} />
+    <link rel="alternate" hreflang="es-CR" href={canonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+
+    <!-- Geo SEO (negocio local) -->
+    <meta name="geo.region" content="CR-A" />
+    <meta name="geo.placename" content="Ciudad Quesada, San Carlos, Alajuela, Costa Rica" />
+    <meta name="geo.position" content="10.3195;-84.4291" />
+    <meta name="ICBM" content="10.3195, -84.4291" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HABA Insumos — Bisutería en Ciudad Quesada, Costa Rica" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="HABA Insumos" />
+    <meta property="og:locale" content="es_CR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="HABA Insumos — Bisutería en Ciudad Quesada, Costa Rica" />
+    <meta name="twitter:site" content="@haba_cr" />
+
+    <!-- PWA / Mobile -->
+    <meta name="theme-color" content="#E8956D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts — carga no bloqueante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href={fontsUrl} as="style" />
+    <link rel="stylesheet" href={fontsUrl} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fontsUrl} /></noscript>
+
+    <!-- JSON-LD: LocalBusiness (todas las páginas) -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+    <!-- Slot para schemas adicionales por página -->
+    <slot name="head" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --salmon: #E8956D;
+    --salmon-dark: #D4744A;
+    --white: #FFFFFF;
+    --black: #1A1A1A;
+    --nude: #F5DDD0;
+    --nude-dark: #D4977A;
+    --nude-light: #FDF6F2;
+    --gray: #6B6B6B;
+    --gray-light: #F8F8F8;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  input, button, textarea, select {
+    font: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+  }
+
+  /* Utility classes */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--black);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 48px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--salmon);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+</style>
